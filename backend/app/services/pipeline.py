@@ -55,6 +55,13 @@ def voyage_full_track(voyage_id: int) -> dict[str, Any]:
     for m in manifests:
         cargo_damages.extend(_rows_by_field("cargo_damage", "cargo_manifest_id", m.get("id")))
 
+    relock_result_id = voyage.get("relock_result_id")
+    relock_result = _find_one("relock_result", relock_result_id) if relock_result_id else None
+    sailing_plans = [
+        row for row in store.rows("sailing_plan")
+        if row.get("voyage_id") == voyage_id
+    ]
+
     toll_fees = _rows_by_field("toll_fee", "voyage_id", voyage_id)
     incident_logs = _rows_by_field("incident_log", "voyage_id", voyage_id)
     ais_tracks = _rows_by_field("ais_track", "voyage_id", voyage_id)
@@ -84,6 +91,10 @@ def voyage_full_track(voyage_id: int) -> dict[str, Any]:
         chain.append({"step": "卸货交接", "module": "discharge", "data": item})
     for item in cargo_damages:
         chain.append({"step": "货损记录", "module": "cargo_damage", "data": item})
+    if relock_result:
+        chain.append({"step": "改闸结果单", "module": "relock_result", "data": relock_result})
+    for item in sailing_plans:
+        chain.append({"step": "发船计划", "module": "sailing_plan", "data": item})
     for item in toll_fees:
         chain.append({"step": "规费结算", "module": "toll_fee", "data": item})
     for item in incident_logs:

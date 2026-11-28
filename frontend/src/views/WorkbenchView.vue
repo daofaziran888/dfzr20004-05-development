@@ -9,6 +9,14 @@
         <button class="btn primary" data-testid="open-create" type="button" @click="openCreate">
           登记{{ meta.entity }}
         </button>
+        <RouterLink
+          v-if="meta.key === 'lock_booking'"
+          class="btn"
+          data-testid="open-relock"
+          to="/relock"
+        >
+          整组改闸
+        </RouterLink>
         <button class="btn" data-testid="export" type="button" @click="exportRows">
           导出{{ meta.name }}清单
         </button>
@@ -100,6 +108,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import { RouterLink } from 'vue-router'
 
 import {
   createEntry,
@@ -121,6 +130,9 @@ const filterFields = meta.fields.slice(0, 3)
 const showCreate = ref(false)
 const creating = ref(false)
 const createValues = ref<Record<string, string>>({})
+// pipeline 面板数据：执行动作后按模块对应的跨模块视图刷新。
+const pipelineData = ref<unknown>(null)
+const showPipeline = ref(false)
 
 // 跨模块引用字段（从模块配置读取）
 const refFieldMap: Record<string, string[]> = {

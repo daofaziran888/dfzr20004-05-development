@@ -10,6 +10,12 @@ from app.seed import SEED_ROWS
 
 
 class Store:
+    # 整组改闸的内部台账，不当作独立业务模块出现在运营概览里。
+    INTERNAL_MODULES = {
+        "lock_capacity", "passage_receipt", "relock_application",
+        "relock_request", "relock_result", "sailing_plan",
+    }
+
     def __init__(self) -> None:
         self._tables: dict[str, list[dict[str, Any]]] = {
             name: [dict(row) for row in rows] for name, rows in SEED_ROWS.items()
@@ -30,6 +36,8 @@ class Store:
     def overview(self) -> dict[str, object]:
         modules: list[dict[str, object]] = []
         for name in self.module_names():
+            if name in self.INTERNAL_MODULES:
+                continue
             rows = self.rows(name)
             modules.append({
                 "name": name,

@@ -29,3 +29,32 @@ class EntryPayload(BaseModel):
 class ActionPayload(BaseModel):
     action: str
     remark: str | None = None
+
+
+class RelockApplicationPayload(BaseModel):
+    booking_ids: list[int] = Field(default_factory=list)
+    target_lock: str
+    relock_window: str
+    owner: str | None = None
+    remark: str | None = None
+
+
+class SailingPlanPayload(BaseModel):
+    vessel_id: int
+    credential: str | None = None
+
+
+class LockCapacityPayload(BaseModel):
+    lock: str
+    direction: str
+    capacity: int
+
+
+class PassageReceiptPayload(BaseModel):
+    vessel_id: int
+    lock: str
+    direction: str
+    window: str
+    locked: bool = False
+    voyage_id: int | None = None
+    booking_id: int | None = None

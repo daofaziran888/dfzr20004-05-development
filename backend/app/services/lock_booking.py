@@ -11,7 +11,7 @@ class LockBookingService(BaseModuleService):
     MODULE = "lock_booking"
     ENTITY = "过闸申请"
     OPERATION_TERM = "申报过闸"
-    LIST_FIELDS = ["船闸名称", "申请通过时间", "排队序号", "预计等候", "登记编号", "负责人", "生效版本", "备注说明"]
+    LIST_FIELDS = ["船闸名称", "航向", "申请通过时间", "通行时段", "排队序号", "预计等候", "登记编号", "负责人", "生效版本", "备注说明"]
     REQUIRED_FIELDS = ["船闸名称", "申请通过时间"]
     STATUS_ORDER = ["草稿", "待确认", "已确认", "已撤回"]
     ACTION_RULES = {"申报过闸": "已确认", "提交确认": "待确认", "撤回记录": "已撤回"}
